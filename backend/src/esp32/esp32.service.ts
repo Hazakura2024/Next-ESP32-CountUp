@@ -6,14 +6,13 @@ import { lastValueFrom } from 'rxjs';
 export class Esp32Service {
   constructor(private readonly httpService: HttpService) {}
   async incrementCounter() {
-    const esp32Url = 'http://192.168.40.151/increment';
+    const esp32Url = `http://${process.env.ESP32IP}/increment`;
 
     try {
-      const response = await lastValueFrom(this.httpService.post(esp32Url, {}));
+      await lastValueFrom(this.httpService.post(esp32Url, {}));
       return {
         success: true,
         message: 'incrementerd!',
-        esp32Response: !response.data,
       };
     } catch {
       return {

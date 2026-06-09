@@ -2,8 +2,10 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char* ssid = "JCOM_MCQJ";
-const char* password = "406362285538";
+#include "secrets.h"
+
+const char* ssid = SECRET_WIFI_SSID;
+const char* password = SECRET_WIFI_PASSWORD;
 
 WebServer server(80);
 
